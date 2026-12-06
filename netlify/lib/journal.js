@@ -7,8 +7,8 @@ const FILES = {
 };
 // Each product delivers only its own file(s). Old records without a product are treated as the journal.
 const PRODUCTS = {
-  journal: { files: ['journal'], heading: 'You\'re officially beginning your 90-day journey.', how: ['Download your journal and save it where you can find it.', 'Print your pages, or type or write directly in the PDF on your computer or tablet.', 'Start with the Before You Begin section, then write your Assignment Statement.'], tag: 'AR-Journal-Purchased', optTag: 'AR-Journal-OptIn' },
-  workbook: { files: ['signs'], heading: 'Your workbook is ready.', how: ['Download your workbook and save it where you can find it.', 'Print your pages, or type or write directly in the PDF on your computer or tablet.', 'Start with the first page and work through it at your own pace.'], tag: 'AR-Workbook-Purchased', optTag: 'AR-Workbook-OptIn' }
+  journal: { files: ['journal'], heading: 'You\'re officially beginning your 90-day journey.', how: ['Download your journal and save it where you can find it.', 'Type directly into the fillable PDF, write on the pages using a compatible annotation app, or print your pages.', 'Start with the Before You Begin section, then write your Assignment Statement.'], tag: 'AR-Journal-Purchased', optTag: 'AR-Journal-OptIn' },
+  workbook: { files: ['signs'], heading: 'Your workbook is ready.', how: ['Download your workbook and save it where you can find it.', 'Type directly into the fillable PDF, write on the pages using a compatible annotation app, or print your pages.', 'Start with the first page and work through it at your own pace.'], tag: 'AR-Workbook-Purchased', optTag: 'AR-Workbook-OptIn' }
 };
 function productFor(linkId, env) {
   env = env || process.env;
@@ -68,24 +68,25 @@ function deliveryEmail(firstName, url, product) {
   return { subject: 'You\'re officially beginning your 90-day journey!', text: text, html: html };
 }
 
-// DRAFT copy for the workbook email. ChatGPT to review and approve before launch.
+// Workbook delivery email. Copy approved by ChatGPT 2026-12-06; awaiting Jackie's approval of the implementation.
 function workbookEmail(firstName, url) {
   const greet = 'Hey Sweetie,';
   const diag = 'https://assignmentroom.com/entry-room';
   const lines = [
-    'Thank you for getting The 7 Signs You\'ve Outgrown Your Current Assignment workbook.',
-    'How do you know when God is transitioning you into something new, or when you\'re simply uncomfortable with where you are? This workbook helps you examine that distinction through guided reflection, a discernment checkpoint and prayer.',
-    'Start at the beginning and move at a pace that lets you be honest.',
-    'If you have any difficulty accessing your file, simply reply to this email.',
-    'With purpose,'
+    'Before you make a decision about what\'s next, give yourself permission to examine where you are.',
+    'Sometimes we\'re ready for something new. Sometimes we\'re just tired of what the current season requires of us. It\'s important to understand the difference.',
+    'Your workbook is ready.',
+    'Set aside some uninterrupted time. Pray. Be honest about what surfaces. You don\'t have to reach a conclusion in one sitting.',
+    'If you have any trouble accessing your workbook, simply reply to this email.'
   ];
-  const text = [greet, '', lines[0], '', lines[1], '', 'Download My Workbook: ' + url, '', lines[2], '', lines[3], '', lines[4], '', 'Jackie Parker', 'Founder, The Assignment Room™', '',
-    'P.S. If you\'re still trying to understand where you are in your assignment journey, take our free Readiness Diagnostic: ' + diag].join('\n');
+  const ps = 'Not sure where you are in your assignment journey? Take our free Readiness Diagnostic.';
+  const text = [greet, '', lines[0], '', lines[1], '', lines[2], '', 'Download My Workbook: ' + url, '', lines[3], '', lines[4], '', 'With purpose,', '', 'Jackie Parker', 'Founder, The Assignment Room\u2122', '',
+    'P.S. ' + ps + ' ' + diag].join('\n');
   const p = function (x) { return '<p style="margin:0 0 16px">' + x + '</p>'; };
-  const html = '<div style="font-family:Georgia,serif;font-size:17px;line-height:1.6;color:#292826;max-width:560px;margin:0 auto;padding:24px">' + p(greet) + p(lines[0]) + p(lines[1]) +
+  const html = '<div style="font-family:Georgia,serif;font-size:17px;line-height:1.6;color:#292826;max-width:560px;margin:0 auto;padding:24px">' + p(greet) + p(lines[0]) + p(lines[1]) + p(lines[2]) +
     '<p style="margin:24px 0"><a href="' + url + '" style="background:#3C4940;color:#F7F3EB;text-decoration:none;padding:16px 26px;display:inline-block;font-family:Arial,sans-serif">Download My Workbook</a></p>' +
-    p(lines[2]) + p(lines[3]) + p('With purpose,<br><br>Jackie Parker<br>Founder, The Assignment Room™') +
-    p('P.S. If you\'re still trying to understand where you are in your assignment journey, take our free <a href="' + diag + '">Readiness Diagnostic</a>.') + '</div>';
+    p(lines[3]) + p(lines[4]) + p('With purpose,<br><br>Jackie Parker<br>Founder, The Assignment Room\u2122') +
+    p('P.S. Not sure where you are in your assignment journey? Take our free <a href="' + diag + '">Readiness Diagnostic</a>.') + '</div>';
   return { subject: 'Your 7 Signs workbook is ready', text: text, html: html };
 }
 
