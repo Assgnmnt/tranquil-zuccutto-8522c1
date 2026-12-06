@@ -9,6 +9,8 @@ async function handle(event, deps) {
   if (!file || !/^[a-f0-9]{48}$/.test(q.t || '')) return { statusCode: 404, body: 'Not found' };
   const rec = await deps.store.get('token:' + q.t, { type: 'json' });
   if (!rec) return { statusCode: 404, body: 'Not found' };
+  const prod = lib.PRODUCTS[rec.product] || lib.PRODUCTS.journal;
+  if (prod.files.indexOf(q.f) < 0) return { statusCode: 404, body: 'Not found' };
   rec.downloads = rec.downloads || {};
   if ((rec.downloads[q.f] || 0) >= lib.MAX_DOWNLOADS_PER_FILE) return { statusCode: 429, body: 'Download limit reached. Email jackie@assignmentroom.com and we will reset it.' };
   const buf = await deps.files.get(file.key, { type: 'arrayBuffer' });

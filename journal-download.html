@@ -21,7 +21,7 @@ ol{padding-left:20px}
 <div id="files" class="hide"></div>
 <div id="how" class="hide">
 <p><b>How to begin</b></p>
-<ol><li>Download both files and save them where you can find them.</li><li>Print your pages, or open the PDF in a PDF annotation app on your tablet.</li><li>Start with the Before You Begin section, then write your Assignment Statement.</li></ol>
+<ol id="steps"></ol>
 <p class="note">We also emailed this link to the address you used at checkout. Keep that email so you can come back to your downloads.</p>
 <p class="note">Trouble with a file? Email <a href="mailto:jackie@assignmentroom.com">jackie@assignmentroom.com</a> and we will help.</p>
 </div></div>
@@ -35,6 +35,8 @@ function show(t){
   if(!j.ok){msg.textContent='This link is not valid. Please use the link in your delivery email, or email jackie@assignmentroom.com and we will help right away.';return}
   try{history.replaceState(null,'','/journal-download?t='+t)}catch(e){}
   msg.classList.add('hide');
+  if(j.heading){document.querySelector('h1').textContent=j.heading}
+  if(j.how){document.getElementById('steps').innerHTML=j.how.map(function(x){return '<li>'+x.replace(/</g,'&lt;')+'</li>'}).join('')}
   box.innerHTML=j.files.map(function(f){return '<div class="card"><b>'+f.label.replace(/</g,'&lt;')+'</b><a class="btn" data-track="journal-download-'+f.id+'" href="'+f.url+'">Download PDF</a></div>'}).join('');
   box.classList.remove('hide');document.getElementById('how').classList.remove('hide');
  }).catch(function(){msg.textContent='Something went wrong loading your downloads. Please refresh, or email jackie@assignmentroom.com.'});
