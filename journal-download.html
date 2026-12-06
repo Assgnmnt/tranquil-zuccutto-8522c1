@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>Your Journal Downloads | The Assignment Room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#F6EFE5;--teal:#1F5A55;--gold:#C49342;--stone:#E8DED1;--ink:#2D2925}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:'Montserrat',Arial,sans-serif;line-height:1.7}
+.wrap{max-width:640px;margin:0 auto;padding:48px 22px 80px}
+.lab{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);font-weight:500}
+h1{font-family:'Playfair Display',Georgia,serif;font-weight:500;font-size:clamp(30px,7vw,42px);line-height:1.15;margin:10px 0 14px}
+.card{background:#fff;border:1px solid var(--stone);padding:22px;margin:16px 0}
+.card b{display:block;margin-bottom:10px}
+.btn{display:block;text-align:center;background:var(--teal);color:#fff;text-decoration:none;padding:15px 18px;font-weight:500}
+.btn:hover{background:#17443F}.note{font-size:14px;color:#5f564d}
+#state{min-height:0}.hide{display:none}
+ol{padding-left:20px}
+</style></head><body><div class="wrap">
+<div class="lab">The Assignment Room™</div>
+<h1>You're officially beginning your 90-day journey.</h1>
+<div id="state"><p id="msg">Confirming your purchase&hellip;</p></div>
+<div id="files" class="hide"></div>
+<div id="how" class="hide">
+<p><b>How to begin</b></p>
+<ol><li>Download both files and save them where you can find them.</li><li>Print your pages, or open the PDF in a PDF annotation app on your tablet.</li><li>Start with the Before You Begin section, then write your Assignment Statement.</li></ol>
+<p class="note">We also emailed this link to the address you used at checkout. Keep that email so you can come back to your downloads.</p>
+<p class="note">Trouble with a file? Email <a href="mailto:jackie@assignmentroom.com">jackie@assignmentroom.com</a> and we will help.</p>
+</div></div>
+<script src="/ar-track.js" defer></script>
+<script>
+(function(){
+var q=new URLSearchParams(location.search),msg=document.getElementById('msg'),box=document.getElementById('files');
+function api(p){return fetch('/.netlify/functions/journal-access?'+p,{cache:'no-store'}).then(function(r){return r.json().then(function(j){j._s=r.status;return j})})}
+function show(t){
+ api('t='+encodeURIComponent(t)).then(function(j){
+  if(!j.ok){msg.textContent='This link is not valid. Please use the link in your delivery email, or email jackie@assignmentroom.com and we will help right away.';return}
+  try{history.replaceState(null,'','/journal-download?t='+t)}catch(e){}
+  msg.classList.add('hide');
+  box.innerHTML=j.files.map(function(f){return '<div class="card"><b>'+f.label.replace(/</g,'&lt;')+'</b><a class="btn" data-track="journal-download-'+f.id+'" href="'+f.url+'">Download PDF</a></div>'}).join('');
+  box.classList.remove('hide');document.getElementById('how').classList.remove('hide');
+ }).catch(function(){msg.textContent='Something went wrong loading your downloads. Please refresh, or email jackie@assignmentroom.com.'});
+}
+var t=q.get('t'),sid=q.get('session_id');
+if(t){show(t)}
+else if(sid){var tries=0;(function poll(){api('session_id='+encodeURIComponent(sid)).then(function(j){
+  if(j.ready){show(j.t)}
+  else if(++tries<20){setTimeout(poll,3000)}
+  else{msg.textContent='Your payment is processing. Your downloads will arrive by email within a few minutes. If they do not, email jackie@assignmentroom.com.'}
+ }).catch(function(){if(++tries<20)setTimeout(poll,3000)})})()}
+else{msg.textContent='Use the link in your delivery email to reach your downloads.'}
+})();
+</script></body></html>
