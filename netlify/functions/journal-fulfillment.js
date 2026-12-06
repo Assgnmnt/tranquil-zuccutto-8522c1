@@ -77,6 +77,7 @@ async function handle(event, deps) {
   const optIn = !!(session.consent && session.consent.promotions === 'opt_in');
 
   let rec = await store.get('session:' + session.id, { type: 'json' });
+  const isNewSale = !rec;
   if (!rec) {
     const token = lib.newToken();
     rec = { product: product, token: token, email: email, name: full, created: new Date().toISOString(), emailed: false, optIn: optIn, amount: session.amount_total };
@@ -94,7 +95,7 @@ async function handle(event, deps) {
     console.error('journal-fulfillment: step failed', err); // 500 makes Stripe retry; steps are idempotent
     return { statusCode: 500, body: 'Fulfillment step failed' };
   }
-  await notifyJackie({ subject: (product === 'workbook' ? 'Workbook' : 'Journal') + ' purchased - ' + (full || email), alert_type: (product === 'workbook' ? 'Workbook sale' : 'Journal sale'), name: full || '(not given)', email: email,
+  if (isNewSale) await notifyJackie({ subject: (product === 'workbook' ? 'Workbook' : 'Journal') + ' purchased - ' + (full || email), alert_type: (product === 'workbook' ? 'Workbook sale' : 'Journal sale'), name: full || '(not given)', email: email,
     amount: '$' + ((session.amount_total || 0) / 100).toFixed(2), details: optIn ? 'Opted in to marketing emails.' : 'Did not opt in to marketing.' }, fetchFn);
   return { statusCode: 200, body: JSON.stringify({ ok: true }) };
 }
