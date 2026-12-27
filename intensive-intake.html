@@ -11,7 +11,7 @@
 <style>
   :root{
     --cream:#F6EFE5; --soft-cream:#FBF7F1; --stone:#C8B7A3; --charcoal:#2D2925;
-    --teal:#1F5A55; --stone-wash:#E8DED1; --gold:#C49342;
+    --teal:#058E97;--teal-dark:#046870; --stone-wash:#E8DED1; --gold:#C49342;
   }
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
   body{font-family:'Montserrat',sans-serif;background:var(--cream);color:var(--charcoal);line-height:1.6;-webkit-font-smoothing:antialiased;}
@@ -28,13 +28,13 @@
   .welcome{background:var(--soft-cream);border-left:3px solid var(--gold);padding:1.8rem 2rem;margin:-1.75rem 0 2.5rem;position:relative;box-shadow:0 10px 30px rgba(45,41,37,.06);}
   .welcome .eyebrow{margin-bottom:.7rem;}
   .welcome p{font-family:'Playfair Display',serif;font-size:17px;line-height:1.65;margin-bottom:.8rem;}
-  .welcome .sig{font-family:'Playlist Script',cursive;color:var(--teal);font-size:30px;margin:0;}
+  .welcome .sig{font-family:'Playlist Script',cursive;color:var(--teal-dark);font-size:30px;margin:0;}
 
   .section{margin-top:2.8rem;}
   .sec-head{display:flex;align-items:baseline;gap:.9rem;border-bottom:1px solid rgba(196,147,66,.45);padding-bottom:.6rem;margin-bottom:.4rem;}
   .sec-head .n{font-family:'Playfair Display',serif;font-size:34px;color:var(--gold);line-height:1;}
   .sec-head h2{font-family:'Playfair Display',serif;font-weight:400;font-size:24px;}
-  .sec-sub{font-family:'Playfair Display',serif;font-style:italic;color:var(--teal);font-size:15.5px;margin-bottom:.5rem;}
+  .sec-sub{font-family:'Playfair Display',serif;font-style:italic;color:var(--teal-dark);font-size:15.5px;margin-bottom:.5rem;}
 
   .q{margin-top:1.6rem;}
   .q label.ql, .q legend{display:block;font-family:'Playfair Display',serif;font-size:18px;line-height:1.4;margin-bottom:.6rem;}
@@ -52,20 +52,20 @@
   .opt{position:relative;}
   .opt input{position:absolute;opacity:0;pointer-events:none;}
   .opt span{display:block;padding:.75rem .9rem;background:var(--soft-cream);border:1px solid var(--stone-wash);font-size:14px;cursor:pointer;transition:.15s;}
-  .opt input:checked + span{background:var(--teal);border-color:var(--teal);color:var(--soft-cream);}
+  .opt input:checked + span{background:var(--teal-dark);border-color:var(--teal);color:var(--soft-cream);}
   .opt input:focus-visible + span{outline:2px solid var(--gold);outline-offset:2px;}
   .opt.wide{grid-column:1/-1;}
 
   .submit-wrap{margin-top:3rem;padding-top:2rem;border-top:1px solid rgba(196,147,66,.45);text-align:center;}
   button{font-family:'Montserrat',sans-serif;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;background:var(--charcoal);color:var(--soft-cream);border:0;padding:1.1rem 2.6rem;cursor:pointer;transition:.2s;}
-  button:hover{background:var(--teal);}
+  button:hover{background:var(--teal-dark);}
   .fine{font-size:12.5px;opacity:.65;margin-top:1rem;}
   .hidden{position:absolute;left:-9999px;}
 
   .thanks{display:none;max-width:640px;margin:-1.75rem auto 0;background:var(--soft-cream);border-left:3px solid var(--teal);padding:2.4rem 2.2rem;text-align:left;box-shadow:0 10px 30px rgba(45,41,37,.06);}
   .thanks h2{font-family:'Playfair Display',serif;font-weight:400;font-size:28px;margin:.6rem 0 .9rem;}
   .thanks p{font-family:'Playfair Display',serif;font-size:17px;line-height:1.65;margin-bottom:.8rem;}
-  .book-btn{display:inline-block;font-family:'Montserrat',sans-serif;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;background:var(--teal);color:var(--soft-cream);text-decoration:none;padding:1.05rem 2.2rem;}
+  .book-btn{display:inline-block;font-family:'Montserrat',sans-serif;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;background:var(--teal-dark);color:var(--soft-cream);text-decoration:none;padding:1.05rem 2.2rem;}
   .book-btn:hover{background:var(--charcoal);}
   .received .thanks{display:block;}
   .received #intake-area{display:none;}
@@ -94,7 +94,7 @@
     <p>I'll review your responses alongside your discernment work before our session, so our time together can focus on the decisions that matter most.</p>
     <p><strong style="font-family:'Montserrat',sans-serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)">Your last step</strong><br>Choose the time for your two-hour private session.</p>
     <p style="margin:1.4rem 0 1.2rem"><a class="book-btn" href="https://calendar.app.google/CeqSfqb5TumsVHdZA">Choose My Session Time &rarr;</a></p>
-    <p class="sig" style="font-family:'Playlist Script',cursive;color:var(--teal);font-size:30px;margin:0">Jackie</p>
+    <p class="sig" style="font-family:'Playlist Script',cursive;color:var(--teal-dark);font-size:30px;margin:0">Jackie</p>
   </div>
 
   <div id="intake-area">

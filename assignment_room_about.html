@@ -13,7 +13,7 @@
   --soft-cream:#FBF7F1;
   --stone:#C8B7A3;
   --charcoal:#2D2925;
-  --teal:#1F5A55;
+  --teal:#058E97;--teal-dark:#046870;
   --stone-wash:#E8DED1;
   --gold:#C49342;
   --grey:#6f6a63;
@@ -24,15 +24,15 @@ body{font-family:'Montserrat',sans-serif;background:var(--cream);color:var(--cha
 a{color:inherit}
 nav{display:flex;align-items:center;justify-content:space-between;padding:1.1rem 2.5rem;background:var(--soft-cream);border-bottom:1px solid rgba(196,147,66,0.35)}
 .nav-brand{font-family:'Playfair Display',serif;font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:var(--charcoal);text-decoration:none}
-.nav-cta{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--teal);text-decoration:none;font-weight:600}
-.nav-links{display:flex;gap:2rem;list-style:none}.nav-links a{font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--charcoal);opacity:.75;font-weight:500}.nav-links a:hover{opacity:1;color:var(--teal)}@media(max-width:640px){.nav-links{display:none}}
+.nav-cta{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--teal-dark);text-decoration:none;font-weight:600}
+.nav-links{display:flex;gap:2rem;list-style:none}.nav-links a{font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--charcoal);opacity:.75;font-weight:500}.nav-links a:hover{opacity:1;color:var(--teal-dark)}@media(max-width:640px){.nav-links{display:none}}
 
 .wrap{max-width:1000px;margin:0 auto;padding:0 2.5rem}
 
 .hero{padding:4rem 0 3rem}
 .hero-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:3rem;align-items:center}
 .hero-photo{width:100%;aspect-ratio:4/5;background-size:cover;background-position:center top;border-radius:6px;box-shadow:0 20px 44px rgba(45,41,37,0.15)}
-.eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--teal);font-weight:600;margin-bottom:1rem}
+.eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--teal-dark);font-weight:600;margin-bottom:1rem}
 .hero-copy h1{font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(2.4rem,4.5vw,3.4rem);line-height:1.1;color:var(--charcoal);margin-bottom:.4rem}
 .hero-copy .role{font-size:14.5px;color:var(--grey);margin-bottom:1.3rem}
 .hero-copy p{font-size:16px;color:var(--charcoal);opacity:.85;margin-bottom:1.4rem;max-width:480px}
@@ -48,7 +48,7 @@ nav{display:flex;align-items:center;justify-content:space-between;padding:1.1rem
 .arc-step{display:grid;grid-template-columns:110px 1fr;gap:1.5rem;padding:1.3rem 0;border-left:2px solid var(--stone);margin-left:8px;padding-left:1.8rem;position:relative}
 .arc-step::before{content:'';position:absolute;left:-7px;top:1.5rem;width:12px;height:12px;border-radius:50%;background:var(--gold);border:3px solid var(--cream)}
 .arc-step:last-child{border-left:2px solid transparent}
-.arc-label{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);font-weight:600;padding-top:.1rem}
+.arc-label{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-dark);font-weight:600;padding-top:.1rem}
 .arc-title{font-family:'Playfair Display',serif;font-size:1.25rem;color:var(--charcoal);margin-bottom:.4rem}
 .arc-body{font-size:14.5px;color:var(--charcoal);opacity:.8}
 
@@ -78,8 +78,8 @@ nav{display:flex;align-items:center;justify-content:space-between;padding:1.1rem
 .close-cta h2{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,3vw,2.1rem);color:var(--charcoal);margin-bottom:.8rem}
 .close-cta p{font-size:14.5px;color:var(--grey);max-width:480px;margin:0 auto 1.6rem}
 .close-cta .meta{font-size:12px;color:var(--grey);margin-top:1rem}
-.btn-primary{display:inline-block;background:var(--teal);color:var(--soft-cream);text-decoration:none;font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:1rem 2.1rem;border-radius:3px}
-.btn-primary:hover{background:#173F3B}
+.btn-primary{display:inline-block;background:var(--teal-dark);color:var(--soft-cream);text-decoration:none;font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:1rem 2.1rem;border-radius:3px}
+.btn-primary:hover{background:#023C40}
 
 footer{background:var(--charcoal);padding:2rem;text-align:center;margin-top:1rem}
 .footer-brand{font-family:'Playfair Display',serif;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:.5rem}

@@ -12,8 +12,8 @@
     --stone:#EDE2CF;
     --stone-line: rgba(58,50,38,0.16);
     --charcoal:#3A3228;
-    --teal:#1F5A55;
-    --teal-deep:#173F3C;
+    --teal:#058E97;--teal-dark:#046870;
+    --teal-deep:#023C40;
     --gold:#C49342;
     --gold-line: rgba(196,147,66,0.55);
   }
@@ -68,7 +68,7 @@
     font-size:14px;
     letter-spacing:3.5px;
     text-transform:uppercase;
-    color:var(--teal);
+    color:var(--teal-dark);
     text-align:center;
     margin-bottom:22px;
   }
@@ -134,7 +134,7 @@
     font-size:15px;
     letter-spacing:4px;
     text-transform:uppercase;
-    color:var(--teal);
+    color:var(--teal-dark);
     margin:18px 0 40px;
   }
   .room-card .question-stack{
@@ -160,7 +160,7 @@
   .room-card .logistics .teal{
     display:block;
     font-weight:500;
-    color:var(--teal);
+    color:var(--teal-dark);
     margin-top:4px;
     font-size:15px;
   }
@@ -182,7 +182,7 @@
   .btn.outline{
     background:transparent;
     border:2px solid var(--teal);
-    color:var(--teal) !important;
+    color:var(--teal-dark) !important;
     padding:17px 40px;
   }
 
@@ -259,7 +259,7 @@
     font-weight:700;
     font-size:14px;
     letter-spacing:2.5px;
-    color:var(--teal);
+    color:var(--teal-dark);
     margin-bottom:10px;
     display:block;
   }
@@ -282,7 +282,7 @@
     position:absolute;
     top:0; left:0; right:0;
     height:3px;
-    background:var(--teal);
+    background:var(--teal-dark);
     border-radius:4px 4px 0 0;
   }
   .result-card .r-label{
@@ -388,11 +388,11 @@
     border-top:4px solid var(--teal);
   }
   .reg-card h2{ color:var(--charcoal); font-size:28px; margin-bottom:6px; }
-  .reg-card .reg-sub{ color:var(--teal); font-weight:700; letter-spacing:2px; text-transform:uppercase; font-size:14px; margin-bottom:26px; }
+  .reg-card .reg-sub{ color:var(--teal-dark); font-weight:700; letter-spacing:2px; text-transform:uppercase; font-size:14px; margin-bottom:26px; }
   .reg-card .reg-line{ font-size:17px; margin-bottom:6px; color:rgba(58,50,38,0.85); }
   .reg-includes{ list-style:none; text-align:left; max-width:320px; margin:26px auto; }
   .reg-includes li{ padding:7px 0 7px 28px; position:relative; font-size:16px; color:var(--charcoal); }
-  .reg-includes li::before{ content:"✓"; position:absolute; left:0; color:var(--teal); font-weight:700; }
+  .reg-includes li::before{ content:"✓"; position:absolute; left:0; color:var(--teal-dark); font-weight:700; }
   .reg-card .limited{ font-weight:700; letter-spacing:1px; color:#8a6423; margin:22px 0 8px; }
 
   /* ---------- FAQ ---------- */
@@ -456,7 +456,7 @@
 .ae-track i{font-style:normal;color:var(--gold);padding:0 4px}
 .ae-toast{position:fixed;left:20px;bottom:20px;z-index:1000;max-width:300px;background:var(--cream);border:1px solid var(--gold-line);border-radius:10px;box-shadow:0 8px 24px rgba(58,50,38,0.22);padding:14px 16px;display:flex;align-items:flex-start;gap:12px;font-size:14px;line-height:1.4;color:var(--charcoal);opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .4s,transform .4s}
 .ae-toast.show{opacity:1;transform:none;pointer-events:auto}
-.ae-check{width:22px;height:22px;border-radius:50%;background:var(--teal);color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;flex:none}
+.ae-check{width:22px;height:22px;border-radius:50%;background:var(--teal-dark);color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;flex:none}
 .ae-x{margin-left:auto;background:none;border:0;color:rgba(58,50,38,0.5);font-size:16px;cursor:pointer;line-height:1;padding:0 0 0 4px}
 @keyframes aeScroll{to{transform:translateX(-50%)}}
 @keyframes aePulse{50%{opacity:.35}}
@@ -506,7 +506,7 @@
 <div class="ae-marquee" aria-hidden="true"><div class="ae-track"><span>Wednesday, October 14</span><i>&#10022;</i><span>7:00&ndash;8:30 PM ET</span><i>&#10022;</i><span>Live on Google Meet</span><i>&#10022;</i><span>$47 Founding Workshop</span><i>&#10022;</i><span>50 Seats Only</span><i>&#10022;</i><span>Save My Seat</span><i>&#10022;</i><span>Wednesday, October 14</span><i>&#10022;</i><span>7:00&ndash;8:30 PM ET</span><i>&#10022;</i><span>Live on Google Meet</span><i>&#10022;</i><span>$47 Founding Workshop</span><i>&#10022;</i><span>50 Seats Only</span><i>&#10022;</i><span>Save My Seat</span><i>&#10022;</i></div></div>
 <!-- DIAGNOSTIC BRIDGE -->
 <section style="max-width:640px; margin:60px auto; padding:36px 32px; text-align:center; border:1px solid var(--gold-line); border-radius:10px; background:var(--cream);">
-  <p style="font-weight:700; font-size:12px; letter-spacing:2px; text-transform:uppercase; color:var(--teal); margin-bottom:14px;">Haven't named it yet?</p>
+  <p style="font-weight:700; font-size:12px; letter-spacing:2px; text-transform:uppercase; color:var(--teal-dark); margin-bottom:14px;">Haven't named it yet?</p>
   <p class="desc-line" style="margin-bottom:22px;">You don't have to have it all figured out. But you do need something specific enough to examine. If you know something is stirring but you can't name it yet, start with the free Assignment Readiness Diagnostic&trade;.</p>
   <a href="diagnostic.html" class="btn outline">Take the Free Readiness Diagnostic&trade; &rarr;</a>
 </section>
