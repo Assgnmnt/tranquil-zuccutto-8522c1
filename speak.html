@@ -120,8 +120,8 @@ f.addEventListener('submit',function(ev){
   d.append('details',[['Contact name',v('name')],['Organization',v('org')],['Email address',v('email')],['Event name',v('event')],['Event date (or approximate date)',v('date')],['Event location or virtual format',v('place')],['Estimated audience size',v('size')],['Preferred speaking topic',v('topic')],['Speaking budget or budget range',budget],['What would you like your audience to take away from this experience?',v('take')]].map(function(r){return r[0]+': '+(r[1]||'(left blank)')}).join('\n'));
   b.disabled=true; b.setAttribute('aria-busy','true');
   var c=new AbortController(),t=setTimeout(function(){c.abort()},20000);
-  // Submissions go to the site's own alert form, which emails jackie@assignmentroom.com.
-  fetch('/ar-alerts.html',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:d.toString(),signal:c.signal})
+  // The speaking-inquiry function passes this to the site's alert form, which emails jackie@assignmentroom.com.
+  fetch('/.netlify/functions/speaking-inquiry',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:d.toString(),signal:c.signal})
     .then(function(r){if(!r.ok)throw new Error(r.status);f.hidden=true;ok.hidden=false;ok.focus()})
     .catch(function(){e.textContent=FAIL})
     .then(function(){clearTimeout(t);b.disabled=false;b.removeAttribute('aria-busy')});
