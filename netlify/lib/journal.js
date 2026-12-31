@@ -7,7 +7,7 @@ const FILES = {
 };
 // Each product delivers only its own file(s). Old records without a product are treated as the journal.
 const PRODUCTS = {
-  journal: { files: ['journal'], heading: 'You\'re officially beginning your 90-day journey.', how: ['Download your journal and save it where you can find it.', 'Type directly into the fillable PDF, write on the pages using a compatible annotation app, or print your pages.', 'Start with the Before You Begin section, then write your Assignment Statement.'], tag: 'AR-Journal-Purchased', optTag: 'AR-Journal-OptIn' },
+  journal: { files: ['journal'], heading: 'You\'re officially beginning your 90-day journey.', how: ['Open your journal and turn the pages like a book. It works on your phone, tablet or computer.', 'Tap any line and write. Your words save as you go, so you can come back through this same link.', 'Start with the Before You Begin section, then write your Assignment Statement.', 'Keep your link private. Anyone who has it can read what you wrote.'], tag: 'AR-Journal-Purchased', optTag: 'AR-Journal-OptIn' },
   workbook: { files: ['signs'], heading: 'Your workbook is ready.', how: ['Download your workbook and save it where you can find it.', 'Type directly into the fillable PDF, write on the pages using a compatible annotation app, or print your pages.', 'Start with the first page and work through it at your own pace.'], tag: 'AR-Workbook-Purchased', optTag: 'AR-Workbook-OptIn' }
 };
 function productFor(linkId, env) {
@@ -40,13 +40,13 @@ function deliveryEmail(firstName, url, product) {
     greet, '',
     'Welcome to this next step in learning how to live on assignment.', '',
     'I\'m excited to share these resources with you because they were created to help you move from reflecting on what God has shown you to intentionally walking it out.', '',
-    'Your download:',
+    'Your journal:',
     'The Assignment Room Journal: Your 90-Day Guided Journey', '',
-    'Download My Journal: ' + url, '',
+    'Open My Journal: ' + url, '',
     'Start with the Before You Begin section. Give yourself permission to be honest, to reflect and to discover what this season is teaching you.', '',
     'You don\'t have to have all the answers before you begin.', '',
     'And remember, this isn\'t about perfection. It\'s about participation.', '',
-    'If you have any difficulty accessing your files, simply reply to this email.', '',
+    'If you have any difficulty opening your journal, simply reply to this email.', '',
     'We\'re growing through this together.', '',
     'With purpose,', '',
     'Jackie Parker', 'Founder, The Assignment Room™', '',
@@ -56,12 +56,12 @@ function deliveryEmail(firstName, url, product) {
   const html = '<div style="font-family:Georgia,serif;font-size:17px;line-height:1.6;color:#292826;max-width:560px;margin:0 auto;padding:24px">' +
     p(greet) + p('Welcome to this next step in learning how to live on assignment.') +
     p('I\'m excited to share these resources with you because they were created to help you move from reflecting on what God has shown you to intentionally walking it out.') +
-    p('<b>Your download:</b><br>The Assignment Room Journal: Your 90-Day Guided Journey') +
-    '<p style="margin:24px 0"><a href="' + url + '" style="background:#3C4940;color:#F7F3EB;text-decoration:none;padding:16px 26px;display:inline-block;font-family:Arial,sans-serif">Download My Journal</a></p>' +
+    p('<b>Your journal:</b><br>The Assignment Room Journal: Your 90-Day Guided Journey') +
+    '<p style="margin:24px 0"><a href="' + url + '" style="background:#3C4940;color:#F7F3EB;text-decoration:none;padding:16px 26px;display:inline-block;font-family:Arial,sans-serif">Open My Journal</a></p>' +
     p('Start with the Before You Begin section. Give yourself permission to be honest, to reflect and to discover what this season is teaching you.') +
     p('You don\'t have to have all the answers before you begin.') +
     p('And remember, this isn\'t about perfection. It\'s about participation.') +
-    p('If you have any difficulty accessing your files, simply reply to this email.') +
+    p('If you have any difficulty opening your journal, simply reply to this email.') +
     p('We\'re growing through this together.') +
     p('With purpose,<br><br>Jackie Parker<br>Founder, The Assignment Room™') +
     p('P.S. If you\'re still trying to understand where you are in your assignment journey, take our free <a href="' + diag + '">Readiness Diagnostic</a>.') + '</div>';

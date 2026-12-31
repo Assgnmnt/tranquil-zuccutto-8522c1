@@ -1,2 +1,7 @@
 [functions]
   directory = "netlify/functions"
+
+[functions."journal-book"]
+  included_files = ["netlify/private/journal/**"]
+[functions."journal-file"]
+  included_files = ["netlify/private/journal/*.pdf.enc"]

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer"><title>My Assignment Room Journal</title>
+<style>
+@font-face{font-family:Hand;src:url(/journal-book/hand.woff2);font-display:swap}
+@font-face{font-family:DM;font-weight:400;src:url(/journal-book/dm4.woff2);font-display:swap}
+@font-face{font-family:DM;font-weight:600;src:url(/journal-book/dm6.woff2);font-display:swap}
+@font-face{font-family:CG;font-weight:600;src:url(/journal-book/cg.woff2);font-display:swap}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#E9EFEF;color:#2B1D14;font:16px/1.45 DM,Arial,sans-serif;overscroll-behavior:none}
+body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+button{font:600 15px/1 DM,Arial,sans-serif;color:#035A62;background:#fff;border:1px solid #BFD5D6;border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer}
+button:hover{background:#E6F1F1}button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #046F78;outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+header{display:flex;gap:8px;align-items:center;padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top))}
+header h1{font:600 24px/1.1 CG,Georgia,serif;margin:0 auto 0 0}
+#saved{font-size:14px;color:#035A62;margin-right:6px;white-space:nowrap}
+#stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;position:relative;touch-action:pan-y pinch-zoom}
+#shift{position:relative;transition:transform .6s ease}
+#shift .board{position:absolute;background:#035A62;border-radius:6px;box-shadow:0 22px 46px rgba(30,20,12,.34),0 4px 10px rgba(30,20,12,.22);z-index:0;transition:left .6s,right .6s}
+#shift .edge{position:absolute;top:0;bottom:0;z-index:1;background:repeating-linear-gradient(90deg,#fff 0 1px,#d9dcdb 1px 2px);transition:width .5s}
+#eL{right:100%;border-radius:2px 0 0 2px}#eR{left:100%;border-radius:0 2px 2px 0}
+#book{position:relative;z-index:2}
+.pg{background:#fff;overflow:hidden}
+.pg>.in{position:absolute;inset:0;container-type:inline-size}
+.pg img{position:absolute;inset:0;width:100%;height:100%;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.pg.l>.in:after,.pg.r>.in:after{content:"";position:absolute;inset:0;pointer-events:none}
+.pg.r>.in:after{background:linear-gradient(90deg,rgba(43,29,20,.26),rgba(43,29,20,.07) 4%,transparent 11%)}
+.pg.l>.in:after{background:linear-gradient(270deg,rgba(43,29,20,.26),rgba(43,29,20,.07) 4%,transparent 11%)}
+.pg.solid{background:#046F78}
+.pg.solid p{position:absolute;left:12%;right:12%;top:40%;color:#fff;font:600 5.4cqw/1.25 CG,Georgia,serif;margin:0;text-align:center}
+.fd{position:absolute;margin:0;padding:0 .3cqw;border:0;border-radius:3px;background:transparent;resize:none;overflow:hidden;color:#1C3A6B;caret-color:#046F78;font-family:Hand,cursive;-webkit-appearance:none;appearance:none}
+body.print .fd{font-family:DM,Arial,sans-serif}
+.fd:hover{background:rgba(4,111,120,.06)}.fd:focus{background:rgba(4,111,120,.1);outline:none;overflow-y:auto;scrollbar-width:thin}.fd.more{background:linear-gradient(transparent 70%,rgba(4,111,120,.16))}
+.ckb{position:absolute;border:0;background:transparent;padding:0;min-height:0;border-radius:3px;color:#1C3A6B}
+.ckb:hover{background:rgba(4,111,120,.12)}
+.ckb[aria-checked=true]:before{content:"";position:absolute;left:50%;top:50%;width:4.2cqw;height:2cqw;max-width:88%;margin:-1.7cqw 0 0 -1.6cqw;max-width:3.4cqw;border-left:.55cqw solid #1C3A6B;border-bottom:.55cqw solid #1C3A6B;transform:rotate(-46deg)}
+nav{display:flex;gap:10px;align-items:center;justify-content:center;padding:10px 14px;padding-bottom:max(12px,env(safe-area-inset-bottom))}
+nav input{flex:1;max-width:420px;accent-color:#046F78;min-width:60px;height:44px}
+#where{min-width:150px;text-align:center;font-size:15px}
+.side{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:52px;height:52px;border-radius:50%;padding:0;font-size:24px}
+#pv{left:14px}#nx{right:14px}
+dialog{border:0;border-radius:14px;padding:0;width:min(560px,94vw);max-height:86dvh;color:inherit;box-shadow:0 20px 60px rgba(30,20,12,.4)}
+dialog::backdrop{background:rgba(30,20,12,.45)}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid #DDE6E7;position:sticky;top:0;background:#fff;gap:12px}
+.dh h2{font:600 25px/1.15 CG,Georgia,serif;margin:0}
+.db{padding:14px 16px 20px}.db p{margin:0 0 12px}
+.toc button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #E6EDED;border-radius:0;font-weight:400;font-size:16px}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px;margin:6px 0 18px}.days button{padding:0;font-weight:400}
+.days button.has{background:#046F78;color:#fff}
+#sheet textarea{width:100%;min-height:34dvh;font:24px/1.4 Hand,cursive;color:#1C3A6B;border:1px solid #BFD5D6;border-radius:8px;padding:12px;resize:vertical}
+body.print #sheet textarea{font:17px/1.55 DM,Arial,sans-serif}
+#zoom{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0;margin:0}
+#zoom[open]{display:flex;flex-direction:column}
+#zs{overflow:auto;flex:1;-webkit-overflow-scrolling:touch}#zp{position:relative;container-type:inline-size;margin:0 auto}
+#zp img{width:100%;display:block}
+.pri{background:#046F78;color:#fff;border-color:#046F78}.pri:hover{background:#035A62}
+#msg{margin:auto;max-width:460px;padding:24px;text-align:center}
+@media(max-width:760px){.side{display:none}header{gap:6px;padding:8px 10px}header h1{font-size:19px}header button{padding:0 11px;font-size:14px}#saved{display:none}nav{padding-left:10px;padding-right:10px}#where{min-width:104px;font-size:14px}}
+@media(min-width:761px){nav .nb{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><h1>My Journal</h1><span id="saved" role="status"></span>
+<button id="bToc">Contents</button><button id="bZoom">Zoom</button><button id="bMore">More</button></header>
+<main id="stage"><div id="msg">Opening your journal&hellip;</div></main>
+<nav hidden><button class="nb" id="pv2" aria-label="Previous page">&#8249; Back</button><input id="rng" type="range" min="0" aria-label="Move through the journal"><span id="where"></span><button class="nb" id="nx2" aria-label="Next page">Next &#8250;</button></nav>
+<dialog id="toc"><div class="dh"><h2>Go to</h2><button data-x>Close</button></div><div class="db"><b>Day</b><div class="days" id="days"></div><div class="toc" id="tl"></div></div></dialog>
+<dialog id="sheet"><div class="dh"><h2 id="sl"></h2><button data-x class="pri">Done</button></div><div class="db"><textarea id="st" aria-labelledby="sl"></textarea></div></dialog>
+<dialog id="more"><div class="dh"><h2>Your journal</h2><button data-x>Close</button></div><div class="db">
+<p id="how"></p><p><button id="bCopy" class="pri">Save a copy as a PDF</button></p><p>A PDF of the whole journal with everything you&rsquo;ve written, to keep or print.</p>
+<p><button id="bFont"></button></p></div></dialog>
+<dialog id="zoom"><div class="dh"><button id="zb">&#8249; Back</button><b id="zw"></b><button id="zn">Next &#8250;</button><button data-x class="pri">Close</button></div><div id="zs"><div id="zp"></div></div></dialog>
+<script src="/journal-book/pf.js"></script>
+<script>
+(function(){
+'use strict';
+var $=function(i){return document.getElementById(i)},tok=new URLSearchParams(location.search).get('t')||'';
+var LIVE=/^[a-f0-9]{48}$/.test(tok),FN='/.netlify/functions/journal-book?t='+tok;
+var url={img:function(p){var n=('00'+p).slice(-3);return LIVE?FN+'&p='+n:'pages/'+n+'.webp'},data:LIVE?FN+'&d=book':'book.json',pdf:LIVE?FN+'&d=pdf':'journal.pdf'};
+var KEY='ar-journal-'+(tok.slice(0,12)||'preview'),W={},UI={p:0,print:false},B,flip,cur=0,els=[],N=164,sizeKey='';
+try{W=JSON.parse(localStorage.getItem(KEY)||'{}');Object.assign(UI,JSON.parse(localStorage.getItem(KEY+'-ui')||'{}'))}catch(e){}
+function keep(){try{localStorage.setItem(KEY+'-ui',JSON.stringify(UI))}catch(e){}}
+// index in the book -> page of the journal file (0 = blank inside cover)
+function pageOf(i){return i===0?1:i===1?0:i}
+function idxOf(p){return p===1?0:p}
+/* ---------- saving ---------- */
+var dirty={},timer,busy=false;
+function say(t){$('saved').textContent=t}
+function val(id){return W[id]?W[id][0]:''}
+function set(id,v){W[id]=[v,Date.now()];dirty[id]=1;var ok=true;try{localStorage.setItem(KEY,JSON.stringify(W))}catch(e){ok=false}
+ if(LIVE){say('Saving\u2026');clearTimeout(timer);timer=setTimeout(push,900)}else say(ok?'Saved on this device':'Not saved. Use Save a copy.')}
+function push(){if(!LIVE||busy)return;var ids=Object.keys(dirty);if(!ids.length)return;busy=true;var d={};ids.forEach(function(k){d[k]=W[k]});dirty={};
+ fetch(FN+'&d=write',{method:'POST',keepalive:JSON.stringify(d).length<60000,headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){if(!r.ok)throw 0;busy=false;if(Object.keys(dirty).length)push();else say('Saved')})
+ .catch(function(){busy=false;ids.forEach(function(k){dirty[k]=1});say('Saved on this device. Will retry.');clearTimeout(timer);timer=setTimeout(push,8000)})}
+addEventListener('visibilitychange',function(){if(document.hidden)push()});
+/* ---------- pages ---------- */
+function put(host,p){ // art and writing spaces for one page
+ var im=new Image();var src=url.img(p);if(src.then)src.then(function(s){im.src=s});else im.src=src;im.alt=p===1?'Journal cover':'';im.decoding='async';host.appendChild(im);
+ B.f[p-1].forEach(function(f){var r=f.r,e;
+  if(f.k==='c'){e=document.createElement('button');e.className='ckb';e.setAttribute('role','checkbox');e.setAttribute('aria-label',f.l||'Check');e.setAttribute('aria-checked',!!val(f.i));
+   e.onclick=function(){var v=val(f.i)?'':'1';set(f.i,v);sync(f.i)}}
+  else{e=document.createElement('textarea');e.className='fd';e.rows=1;e.spellcheck=true;e.setAttribute('aria-label',f.l||'Write here');e.value=val(f.i);
+   var one=f.k==='t'&&f.n===1,s=f.k==='m'?17.6:f.n>1?f.s:r[3]-r[1];e.style.lineHeight=s/5.76+'cqw';e.style.fontSize=(f.k==='m'?14.5:Math.min(s,24)*.8)/5.76+'cqw';e.style.setProperty('--s',s);
+   if(one)e.style.whiteSpace='nowrap';
+   e.addEventListener('input',function(){if(one&&/\n/.test(e.value))e.value=e.value.replace(/\n/g,' ');set(f.i,e.value);sync(f.i,e)});
+   e.addEventListener('blur',function(){e.scrollTop=0;full(e)});setTimeout(function(){full(e)},300);
+   e.addEventListener('keydown',function(k){k.stopPropagation()});
+   if(matchMedia('(max-width:760px)').matches&&host.id!=='zp'||matchMedia('(pointer:coarse)').matches){e.readOnly=true;e.addEventListener('click',function(){sheet(f)})}}
+  e.dataset.f=f.i;e.style.left=r[0]/5.76+'%';e.style.top=r[1]/7.2+'%';e.style.width=(r[2]-r[0])/5.76+'%';e.style.height=(r[3]-r[1])/7.2+'%';host.appendChild(e)})}
+function full(e){var m=e.clientHeight&&e.scrollHeight>e.clientHeight+6;e.classList.toggle('more',!!m);e.title=m?'There\u2019s more here. Click to read it all.':''}
+function sync(id,from){document.querySelectorAll('[data-f="'+id+'"]').forEach(function(e){if(e===from)return;if(e.tagName==='TEXTAREA'){e.value=val(id);full(e)}else e.setAttribute('aria-checked',!!val(id))})}
+function sheet(f){$('sl').textContent=f.l||'Write here';var t=$('st');t.value=val(f.i);t.oninput=function(){set(f.i,t.value);sync(f.i,t)};$('sheet').showModal();t.focus();t.setSelectionRange(t.value.length,t.value.length)}
+function fill(c){for(var i=0;i<N;i++){var el=els[i],near=Math.abs(i-c)<=5,h=el.firstChild;
+ if(near&&!el._on){el._on=1;if(pageOf(i))put(h,pageOf(i));else h.innerHTML='<p>What has been getting a vote in the decisions that keep you from moving?</p>'}
+ else if(!near&&el._on&&Math.abs(i-c)>12){el._on=0;h.textContent=''}}}
+function make(){els=[];for(var i=0;i<N;i++){var d=document.createElement('div');d.className='pg '+(i%2?'l':'r')+(i===1?' solid':'');if(i<1||i===N-1)d.className='pg '+(i?'l':'r');if(i<2||i>N-3)d.dataset.density='hard';d.innerHTML='<div class="in"></div>';els.push(d)}}
+/* ---------- the book ---------- */
+function build(){var st=$('stage'),w=st.clientWidth,h=st.clientHeight,one=w<760||w<h*1.05,pad=one?26:86,
+ pw=Math.floor(Math.min((w-2*pad)/(one?1:2),(h-26)*.8)),ph=Math.floor(pw*1.25);
+ if(flip){try{flip.destroy()}catch(e){}}
+ st.innerHTML='<button class="side" id="pv" aria-label="Previous page">\u2039</button><div id="shift"><div class="board"></div><div class="edge" id="eL"></div><div id="book"></div><div class="edge" id="eR"></div></div><button class="side" id="nx" aria-label="Next page">\u203a</button>';
+ var sh=$('shift'),bk=$('book'),bw=one?pw:pw*2;sh.style.width=bk.style.width=bw+'px';sh.style.height=bk.style.height=ph+'px';
+ make();els.forEach(function(e){bk.appendChild(e)});fill(cur);
+ var calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ flip=new St.PageFlip(bk,{width:pw,height:ph,size:'fixed',minWidth:pw,maxWidth:pw,usePortrait:one,showCover:true,startPage:cur,flippingTime:calm?1:750,maxShadowOpacity:.45,useMouseEvents:false,drawShadow:true,autoSize:false});
+ flip.loadFromHTML(els);flip._one=one;flip._pw=pw;
+ flip.on('flip',function(e){cur=e.data;after()});
+ $('pv').onclick=back;$('nx').onclick=next;after()}
+function after(){fill(cur);UI.p=cur;keep();var one=flip._one,pw=flip._pw,s=$('shift'),bd=s.querySelector('.board'),q=cur/(N-1),cov=cur===0,end=cur>=N-1;
+ s.style.transform=one?'none':cov?'translateX('+(-pw/2)+'px)':end?'translateX('+(pw/2)+'px)':'none';
+ var mx=one?7:11,L=cov||end&&!one||one?0:Math.max(2,mx*q),R=end||cov&&!one?0:Math.max(2,mx*(1-q));$('eL').style.width=L+'px';$('eR').style.width=R+'px';
+ bd.style.top=bd.style.bottom=(cov||end)?'0':'-6px';bd.style.left=(cov&&!one?pw:one?0:-(L+5))+'px';bd.style.right=(end&&!one?pw:cov||end?0:-(R+5))+'px';
+ $('rng').value=cur;$('where').textContent=label(cur);$('pv').disabled=$('pv2').disabled=cov;$('nx').disabled=$('nx2').disabled=end}
+function label(i){var p=pageOf(i);if(i===0)return'Front cover';if(i>=N-1)return'Back cover';
+ var d=dayAt[p]||(!flip._one&&dayAt[p+1]);if(d)return'Day '+d;var t='';B.toc.forEach(function(x){if(x[0]<=(p||1)+(flip._one?0:1))t=x[1]});return p<3?'Opening pages':t.replace(/^(Week \d+): .*/,'$1')}
+var dayAt={};
+function next(){fill(cur+2);flip.flipNext('bottom')}function back(){fill(Math.max(0,cur-2));flip.flipPrev('bottom')}
+function go(i){i=Math.max(0,Math.min(N-1,i));fill(i);if(Math.abs(i-cur)<=2){flip.turnToPage(i)}else flip.flip(i,'bottom');setTimeout(function(){if(cur!==flip.getCurrentPageIndex()){cur=flip.getCurrentPageIndex();after()}},900)}
+/* ---------- controls ---------- */
+$('pv2').onclick=back;$('nx2').onclick=next;
+$('rng').max=N-1;$('rng').oninput=function(){$('where').textContent=label(+this.value)};$('rng').onchange=function(){go(+this.value)};
+addEventListener('keydown',function(e){if(/TEXTAREA|INPUT/.test(e.target.tagName)||document.querySelector('dialog[open]'))return;if(e.key==='ArrowRight'||e.key==='PageDown')next();if(e.key==='ArrowLeft'||e.key==='PageUp')back()});
+var sx=0,sy=0,sw=0;$('stage').addEventListener('touchstart',function(e){sw=e.touches.length===1&&!(window.visualViewport&&visualViewport.scale>1.05);sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+$('stage').addEventListener('touchend',function(e){if(!sw)return;var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.4)dx<0?next():back()},{passive:true});
+$('stage').addEventListener('click',function(e){if(e.target.closest('.fd,button')||!e.target.closest('#book'))return;var r=$('book').getBoundingClientRect(),x=(e.clientX-r.left)/r.width;if(cur===0||x>.93)next();else if(x<.07)back()});
+document.querySelectorAll('[data-x]').forEach(function(b){b.onclick=function(){b.closest('dialog').close()}});
+document.querySelectorAll('dialog').forEach(function(d){d.addEventListener('click',function(e){if(e.target===d)d.close()})});
+$('bToc').onclick=function(){var h='';Object.keys(B.days).forEach(function(d){var p=B.days[d],has=B.f[p-1].some(function(f){return val(f.i)});h+='<button data-p="'+p+'"'+(has?' class="has" aria-label="Day '+d+', started"':'')+'>'+d+'</button>'});$('days').innerHTML=h;
+ $('tl').innerHTML=B.toc.map(function(x){return'<button data-p="'+x[0]+'">'+x[1]+'</button>'}).join('');$('toc').showModal()};
+$('toc').addEventListener('click',function(e){var p=e.target.dataset.p;if(p){$('toc').close();go(idxOf(+p))}});
+var zi=1;function zoom(p){zi=Math.max(1,Math.min(163,p));var z=$('zp');z.textContent='';z.style.width=Math.max(innerWidth<760?innerWidth*1.7:960,620)+'px';put(z,zi);$('zw').textContent=label(idxOf(zi));$('zb').disabled=zi===1;$('zn').disabled=zi===163;$('zs').scrollTo(0,0)}
+$('bZoom').onclick=function(){$('zoom').showModal();zoom(pageOf(cur)||2)};$('zb').onclick=function(){zoom(zi-1)};$('zn').onclick=function(){zoom(zi+1)};
+$('zoom').addEventListener('close',function(){$('zp').textContent='';var i=idxOf(zi);if(Math.abs(i-cur)>(flip._one?0:1))go(i)});
+$('how').textContent=LIVE?'Your writing saves on its own. Open the link in your email on any phone or computer to pick up where you left off. Anyone who has your link can read your journal, so keep it private.':'Your writing saves on this device.';
+function font(){document.body.classList.toggle('print',UI.print);$('bFont').textContent=UI.print?'Switch to handwriting letters':'Switch to plain letters';keep()}
+if(!LIVE&&!/localhost/.test(location.host)){$('bCopy').disabled=true;$('bCopy').textContent='Save a copy (works on your site, not in this preview)'}
+$('bFont').onclick=function(){UI.print=!UI.print;font()};$('bMore').onclick=function(){$('more').showModal()};
+/* ---------- a PDF with her writing in it ---------- */
+function lib(){return window.PDFLib?Promise.resolve():new Promise(function(y,n){var s=document.createElement('script');s.src='/journal-book/pdf-lib.js';s.onload=y;s.onerror=n;document.head.appendChild(s)})}
+function clean(s){return s.replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/[\u2013\u2014]/g,'-').replace(/\u2026/g,'...').replace(/\t/g,' ').replace(/[^\n\x20-\x7e\xa0-\xff]/g,'')}
+async function copy(){await lib();var P=PDFLib,raw=await fetch(url.pdf).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}),doc=await P.PDFDocument.load(raw),fo=await doc.embedFont(P.StandardFonts.Helvetica),ink=P.rgb(.11,.23,.42),pages=doc.getPages(),rest=[];
+ function wrap(t,w,z){var o=[];clean(t).split('\n').forEach(function(l){var c='';l.split(' ').forEach(function(x){var n=c?c+' '+x:x;if(fo.widthOfTextAtSize(n,z)<=w){c=n;return}if(c)o.push(c);while(fo.widthOfTextAtSize(x,z)>w){var k=x.length;while(k>1&&fo.widthOfTextAtSize(x.slice(0,k),z)>w)k--;o.push(x.slice(0,k));x=x.slice(k)}c=x});o.push(c)});return o}
+ B.f.forEach(function(F,i){var pg=pages[i],bx=pg.getMediaBox(),X=bx.x,Y=bx.y+bx.height;F.forEach(function(f){var v=val(f.i);if(!v)return;var r=f.r;
+  if(f.k==='c'){var c=(r[0]+r[2])/2,m=(r[1]+r[3])/2;[[-5,0,-1.5,4],[-1.5,4,5.5,-5]].forEach(function(s){pg.drawLine({start:{x:X+c+s[0],y:Y-m-s[1]},end:{x:X+c+s[2],y:Y-m-s[3]},thickness:2,color:ink})});return}
+  var z=f.k==='m'?9:11,st=f.k==='m'?11:f.s,n=f.k==='m'?Math.floor((r[3]-r[1]-4)/11):f.n,w=r[2]-r[0]-6,L=wrap(v,w,z);
+  while(L.length>n&&z>8.5){z-=.5;L=wrap(v,w,z)}
+  L.slice(0,n).forEach(function(l,j){pg.drawText(l,{x:X+r[0]+3,y:Y-(f.k==='m'?r[1]+11+j*st:r[3]-(n-1-j)*st-4.5),size:z,font:fo,color:ink})});
+  if(L.length>n)rest.push([label(idxOf(i+1)),f.l,v])})});
+ if(rest.length){var g,y=0,line=function(t,z,c){if(y<60){g=doc.addPage([576,720]);y=670}g.drawText(t,{x:48,y:y,size:z,font:fo,color:c||ink});y-=z*1.55};line('More of what you wrote',18,P.rgb(.01,.43,.47));y-=8;
+  rest.forEach(function(x){wrap(x[0]+(x[1]?': '+x[1]:''),480,10).forEach(function(l){line(l,10,P.rgb(.01,.35,.38))});wrap(x[2],480,11).forEach(function(l){line(l,11)});y-=12})}
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([await doc.save()],{type:'application/pdf'}));a.download='My_Assignment_Room_Journal.pdf';document.body.appendChild(a);a.click();a.remove();return rest.length}
+$('bCopy').onclick=function(){var b=this,t=b.textContent;b.disabled=true;b.textContent='Making your copy\u2026';copy().then(function(){b.textContent='Your copy is ready'}).catch(function(){b.textContent='That didn\u2019t work. Please try again.'}).then(function(){b.disabled=false;setTimeout(function(){b.textContent=t},4000)})};
+/* ---------- open ---------- */
+var lw=0;addEventListener('resize',function(){if(!B||innerWidth===lw)return;lw=innerWidth;clearTimeout(sizeKey);sizeKey=setTimeout(build,200)});
+function start(){Object.keys(B.days).forEach(function(d){dayAt[B.days[d]]=d});document.querySelector('nav').hidden=false;cur=Math.min(N-1,UI.p||0);lw=innerWidth;font();build();window.__ar={go:go,get cur(){return cur},copy:copy}}
+function stop(t){$('msg').textContent=t}
+fetch(url.data).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){B=j;if(!LIVE)return start();
+ return fetch(FN+'&d=write',{cache:'no-store'}).then(function(r){return r.ok?r.json():{}}).catch(function(){return{}}).then(function(s){Object.keys(s).forEach(function(k){if(!W[k]||s[k][1]>=W[k][1])W[k]=s[k]});Object.keys(W).forEach(function(k){if(!s[k]||W[k][1]>s[k][1])dirty[k]=1});start();push()})})
+.catch(function(){stop('We couldn\u2019t open your journal. Please use the link in your delivery email, or email jackie@assignmentroom.com and we will help.')});
+})();
+</script></body></html>

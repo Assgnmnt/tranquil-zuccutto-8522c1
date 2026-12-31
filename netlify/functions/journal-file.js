@@ -13,7 +13,9 @@ async function handle(event, deps) {
   if (prod.files.indexOf(q.f) < 0) return { statusCode: 404, body: 'Not found' };
   rec.downloads = rec.downloads || {};
   if ((rec.downloads[q.f] || 0) >= lib.MAX_DOWNLOADS_PER_FILE) return { statusCode: 429, body: 'Download limit reached. Email jackie@assignmentroom.com and we will reset it.' };
-  const buf = await deps.files.get(file.key, { type: 'arrayBuffer' });
+  let buf = null;
+  if (q.f === 'journal') buf = require('../lib/journal-vault').read(file.key); // never falls back to the old edition
+  else buf = await deps.files.get(file.key, { type: 'arrayBuffer' });
   if (!buf) { console.error('journal-file: missing blob', file.key); return { statusCode: 503, body: 'File temporarily unavailable. Email jackie@assignmentroom.com.' }; }
   rec.downloads[q.f] = (rec.downloads[q.f] || 0) + 1; await deps.store.setJSON('token:' + q.t, rec);
   return { statusCode: 200, isBase64Encoded: true, body: Buffer.from(buf).toString('base64'),

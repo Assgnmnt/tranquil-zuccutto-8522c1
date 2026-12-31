@@ -3,7 +3,7 @@
 <meta name="robots" content="noindex, nofollow"><title>Your Journal Downloads | The Assignment Room</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--cream:#F6EFE5;--teal:#058E97;--teal-dark:#046870;--gold:#C49342;--stone:#E8DED1;--ink:#2D2925}
+:root{--cream:#fff;--teal:#058E97;--teal-dark:#046870;--gold:#C49342;--stone:#DDE6E7;--ink:#2D2925}
 *{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:'Montserrat',Arial,sans-serif;line-height:1.7}
 .wrap{max-width:640px;margin:0 auto;padding:48px 22px 80px}
 .lab{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--teal-dark);font-weight:500}
@@ -37,7 +37,7 @@ function show(t){
   msg.classList.add('hide');
   if(j.heading){document.querySelector('h1').textContent=j.heading}
   if(j.how){document.getElementById('steps').innerHTML=j.how.map(function(x){return '<li>'+x.replace(/</g,'&lt;')+'</li>'}).join('')}
-  box.innerHTML=j.files.map(function(f){return '<div class="card"><b>'+f.label.replace(/</g,'&lt;')+'</b><a class="btn" data-track="journal-download-'+f.id+'" href="'+f.url+'">Download PDF</a></div>'}).join('');
+  box.innerHTML=j.files.map(function(f){return '<div class="card"><b>'+f.label.replace(/</g,'&lt;')+'</b>'+(f.read?'<a class="btn" data-track="journal-open-book" href="'+f.read+'">Open My Journal</a><p style="margin:16px 0 0"><a data-track="journal-download-'+f.id+'" href="'+f.url+'">Download the printable PDF</a></p>':'<a class="btn" data-track="journal-download-'+f.id+'" href="'+f.url+'">Download PDF</a>')+'</div>'}).join('');
   box.classList.remove('hide');document.getElementById('how').classList.remove('hide');
  }).catch(function(){msg.textContent='Something went wrong loading your downloads. Please refresh, or email jackie@assignmentroom.com.'});
 }

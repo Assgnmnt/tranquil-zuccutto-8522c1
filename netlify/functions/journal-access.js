@@ -18,7 +18,7 @@ async function handle(event, deps) {
     const rec = await store.get('token:' + q.t, { type: 'json' });
     if (!rec) return { statusCode: 404, headers: J, body: JSON.stringify({ ok: false }) };
     const prod = lib.PRODUCTS[rec.product] || lib.PRODUCTS.journal;
-    return { statusCode: 200, headers: J, body: JSON.stringify({ ok: true, heading: prod.heading, how: prod.how, files: prod.files.map(function (k) { return { id: k, label: lib.FILES[k].label, url: '/.netlify/functions/journal-file?t=' + q.t + '&f=' + k }; }) }) };
+    return { statusCode: 200, headers: J, body: JSON.stringify({ ok: true, heading: prod.heading, how: prod.how, files: prod.files.map(function (k) { return { id: k, label: lib.FILES[k].label, url: '/.netlify/functions/journal-file?t=' + q.t + '&f=' + k, read: k === 'journal' ? '/journal-read?t=' + q.t : undefined }; }) }) };
   }
   return { statusCode: 400, headers: J, body: JSON.stringify({ ok: false }) };
 }
