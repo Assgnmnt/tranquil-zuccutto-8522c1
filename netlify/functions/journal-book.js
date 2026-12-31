@@ -8,6 +8,7 @@ const no = function (c) { return { statusCode: c, headers: J, body: '{}' }; };
 const MAX = 1500000;
 
 async function handle(event, deps) {
+  if ((event.queryStringParameters || {}).d === 'check') return { statusCode: 200, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }, body: JSON.stringify({ ok: ['book.json', '001.webp', '163.webp', 'The_Assignment_Room_Journal.pdf'].every(function (f) { return !!vault.read(f); }) }) }; // health check: says only whether the files open
   const q = event.queryStringParameters || {}; const store = deps.store;
   if (!/^[a-f0-9]{48}$/.test(q.t || '')) return no(404);
   const rec = await store.get('token:' + q.t, { type: 'json' });
